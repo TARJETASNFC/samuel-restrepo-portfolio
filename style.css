@@ -285,6 +285,8 @@ button{ font-family:inherit; cursor:pointer; }
 @media (max-width:640px){ .hud-label{ font-size:9px; } .hud-label--top{ left:30px; } .hud-label--bottom{ right:30px; } }
 
 .hero-content{ position:relative; z-index:2; max-width:760px; }
+.hero-desktop-tip{display:none}
+@media(max-width:900px){.hero-desktop-tip{display:block;margin:0 0 16px;font:500 12px/1.5 Helvetica,Arial,sans-serif;color:var(--orchid);max-width:32ch}}
 .hero-eyebrow{
   font-family:var(--f-mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase;
   color:var(--ink-dim); margin:0 0 22px;
