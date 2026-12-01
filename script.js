@@ -33,6 +33,28 @@ const PORTFOLIO = [
 
 const IMG_BASE = 'assets/portfolio/';
 
+/* Short UI sound: only on intentional actions, never on hover or scroll. */
+(function uiClickSound(){
+  const sound=new Audio('assets/ui-click.wav');
+  sound.preload='auto';
+  let last= -Infinity;
+  function play(){
+    const now=performance.now();
+    if(now-last<65)return;
+    last=now;
+    if(sound.readyState>0)sound.currentTime=0;
+    sound.play().catch(()=>{});
+  }
+  document.addEventListener('click',event=>{
+    if(!event.isTrusted || !(event.target instanceof Element))return;
+    const target=event.target;
+    if(target.closest('a[href],button:not(:disabled),[role="button"],.masonry-item,.about-filmstrip video') || target.matches('.hero-preview.is-open,.brand-preview.is-open,.lightbox.is-open'))play();
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(event.isTrusted && !event.repeat && (event.key==='Enter' || event.key===' ') && event.target instanceof Element && event.target.matches('.service-card[role="button"]'))play();
+  },true);
+})();
+
 /* ============================================================
    LOADER
    ============================================================ */
