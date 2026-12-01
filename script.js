@@ -64,7 +64,7 @@ const IMG_BASE = 'assets/portfolio/';
     if(started || finished)return;
     started=true;
     const startTime=performance.now();
-    const duration=reduced?350:1500;
+    const duration=reduced?250:1000;
     function tick(now){
       if(finished)return;
       const progress=Math.min(100,Math.round((now-startTime)/duration*100));
@@ -77,13 +77,44 @@ const IMG_BASE = 'assets/portfolio/';
       const heightZoom=window.innerHeight/(scene.offsetHeight*.367);
       const zoom=framed?Math.min(widthZoom,heightZoom)*.82:Math.max(widthZoom,heightZoom)*1.07;
       scene.style.setProperty('--studio-zoom',zoom);
-      setTimeout(()=>{if(!finished){loaderEl.classList.add('is-zooming');setTimeout(finish,1050)}},170);
+      setTimeout(()=>{if(!finished){loaderEl.classList.add('is-zooming');setTimeout(finish,850)}},100);
     }
     requestAnimationFrame(tick);
   }
   if(ready || reduced) start();
   else {sceneImage.addEventListener('load',start,{once:true});sceneImage.addEventListener('error',start,{once:true});setTimeout(start,1200)}
-  setTimeout(finish,4200);
+  setTimeout(finish,3200);
+})();
+
+/* Keep the full reel off the initial network queue; show lightweight posters first. */
+(function deferredFilmstrip(){
+  const videos=[...document.querySelectorAll('.about-filmstrip video[data-src]')];
+  if(!videos.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function play(video){
+    if(!video.hasAttribute('src')){video.src=video.dataset.src;video.load();}
+    video.play().catch(()=>{});
+  }
+  if(!('IntersectionObserver' in window)){videos.forEach(play);return}
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      if(isIntersecting) play(target);
+      else target.pause();
+    });
+  },{rootMargin:'240px 80px',threshold:0});
+  videos.forEach(video=>observer.observe(video));
+})();
+
+/* Warm the tiny local thumbnails just before visitors reach the service cards. */
+(function warmProjectPreviews(){
+  const services=document.getElementById('servicios');
+  if(!services || !('IntersectionObserver' in window)) return;
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    observer.disconnect();
+    const unique=new Set([...document.querySelectorAll('#videoShowcase img,#featuredProjects img')].map(img=>img.getAttribute('src')).filter(Boolean));
+    unique.forEach(src=>{const image=new Image();image.decoding='async';image.src=src;});
+  },{rootMargin:'360px',threshold:0});
+  observer.observe(services);
 })();
 
 /* ============================================================
@@ -219,7 +250,7 @@ const IMG_BASE = 'assets/portfolio/';
   function closePreview(){ preview.classList.remove('is-open'); preview.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   cards.forEach(card=> card.addEventListener('click', ()=>{
     const image = card.querySelector('img');
-    previewImg.src = image.src; previewImg.alt = image.alt;
+    previewImg.src = image.dataset.fullSrc || image.src; previewImg.alt = image.alt;
     preview.classList.add('is-open'); preview.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   }));
   close.addEventListener('click', closePreview);

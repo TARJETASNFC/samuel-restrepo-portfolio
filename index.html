@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/studio-intro.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/previews/studio-frame.webp" media="(min-width:1100px) and (min-aspect-ratio:4/3)" fetchpriority="high">
 </head>
 <body>
 
@@ -31,7 +33,7 @@
   <button class="studio-skip" id="studioSkip" type="button">Omitir intro</button>
 </div>
 <div class="studio-room-frame" aria-hidden="true">
-  <img src="assets/studio-frame-complete.webp" alt="" decoding="async">
+  <img src="assets/previews/studio-frame.webp" alt="" decoding="async" loading="lazy" fetchpriority="high">
 </div>
 
 <!-- ============ CUSTOM CURSOR ============ -->
@@ -111,10 +113,10 @@
   </div>
 
   <div class="hero-stack" id="heroStack">
-    <button class="hero-stack-card" data-depth="0.6" type="button"><img src="assets/portfolio/hero-01.jpg" alt="Proyecto destacado 1" loading="eager"></button>
-    <button class="hero-stack-card" data-depth="0.9" type="button"><img src="assets/portfolio/hero-02.jpg" alt="Proyecto destacado 2" loading="eager"></button>
-    <button class="hero-stack-card" data-depth="1.3" type="button"><img src="assets/portfolio/hero-03.jpg" alt="Proyecto destacado 3" loading="eager"></button>
-    <button class="hero-stack-card" data-depth="0.4" type="button"><img src="assets/portfolio/hero-04.jpg" alt="Proyecto destacado 4" loading="eager"></button>
+    <button class="hero-stack-card" data-depth="0.6" type="button"><img src="assets/previews/hero-01.webp" data-full-src="assets/portfolio/hero-01.jpg" decoding="async" fetchpriority="low" alt="Proyecto destacado 1" loading="eager"></button>
+    <button class="hero-stack-card" data-depth="0.9" type="button"><img src="assets/previews/hero-02.webp" data-full-src="assets/portfolio/hero-02.jpg" decoding="async" fetchpriority="low" alt="Proyecto destacado 2" loading="eager"></button>
+    <button class="hero-stack-card" data-depth="1.3" type="button"><img src="assets/previews/hero-03.webp" data-full-src="assets/portfolio/hero-03.jpg" decoding="async" fetchpriority="low" alt="Proyecto destacado 3" loading="eager"></button>
+    <button class="hero-stack-card" data-depth="0.4" type="button"><img src="assets/previews/hero-04.webp" data-full-src="assets/portfolio/hero-04.jpg" decoding="async" fetchpriority="low" alt="Proyecto destacado 4" loading="eager"></button>
   </div>
 
   <div class="scroll-cue">
@@ -136,16 +138,16 @@
     <h2>Crea tu marca personal conmigo</h2>
   </div>
   <div class="about-filmstrip" aria-label="Selección de edición audiovisual">
-    <video src="assets/about/1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 1"></video>
-    <video src="assets/about/2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 2"></video>
-    <video src="assets/about/3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 3"></video>
-    <video src="assets/about/4.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 4"></video>
-    <video src="assets/about/5.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 5"></video>
-    <img src="assets/about/6.jpg" alt="Proyecto audiovisual 6" loading="lazy">
-    <video src="assets/about/7.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 7"></video>
-    <img src="assets/about/8.jpg" alt="Proyecto audiovisual 8" loading="lazy">
-    <video src="assets/about/9.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 9"></video>
-    <video src="assets/about/10.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 10"></video>
+    <video data-src="assets/previews/about-1.mp4" poster="assets/previews/about-1-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 1"></video>
+    <video data-src="assets/previews/about-2.mp4" poster="assets/previews/about-2-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 2"></video>
+    <video data-src="assets/previews/about-3.mp4" poster="assets/previews/about-3-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 3"></video>
+    <video data-src="assets/previews/about-4.mp4" poster="assets/previews/about-4-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 4"></video>
+    <video data-src="assets/previews/about-5.mp4" poster="assets/previews/about-5-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 5"></video>
+    <img src="assets/previews/about-6.webp" decoding="async" alt="Proyecto audiovisual 6" loading="lazy">
+    <video data-src="assets/previews/about-7.mp4" poster="assets/previews/about-7-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 7"></video>
+    <img src="assets/previews/about-8.webp" decoding="async" alt="Proyecto audiovisual 8" loading="lazy">
+    <video data-src="assets/previews/about-9.mp4" poster="assets/previews/about-9-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 9"></video>
+    <video data-src="assets/previews/about-10.mp4" poster="assets/previews/about-10-poster.webp" muted loop playsinline preload="none" aria-label="Video destacado 10"></video>
   </div>
   <div class="about-copy">
     <p>Esta es una de mis publicaciones de Instagram, creada a partir de experiencias, lugares y momentos que conectan con lo que soy. Una marca personal auténtica no solo muestra lo que haces: también transmite tus gustos, tu esencia y tu manera de ver el mundo.</p>
@@ -199,17 +201,17 @@
         <button class="video-showcase-close" id="videoShowcaseClose" type="button" aria-label="Cerrar proyectos">Cerrar ×</button>
       </div>
       <div class="video-projects-grid">
-        <a class="video-project" href="https://youtu.be/aYXkjrQC-d8" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/aYXkjrQC-d8/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 1" loading="lazy"><span>Edición de video 01</span></a>
-        <a class="video-project" href="https://youtu.be/S3wsr9z_HiQ" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/S3wsr9z_HiQ/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 2" loading="lazy"><span>Edición de video 02</span></a>
-        <a class="video-project" href="https://youtu.be/0wTnPC1RSEs" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/0wTnPC1RSEs/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 3" loading="lazy"><span>Edición de video 03</span></a>
-        <a class="video-project" href="https://youtu.be/vgN74ORo3Ps" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/vgN74ORo3Ps/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 4" loading="lazy"><span>Edición de video 04</span></a>
-        <a class="video-project" href="https://youtu.be/3OJkbQ-pacA" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/3OJkbQ-pacA/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 5" loading="lazy"><span>Edición de video 05</span></a>
-        <a class="video-project" href="https://youtu.be/TiEXLQP_S88" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TiEXLQP_S88/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 6" loading="lazy"><span>Edición de video 06</span></a>
-        <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TbbJYoKwgJw/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 7" loading="lazy"><span>Edición de video 07</span></a>
-        <a class="video-project" href="https://youtu.be/SILVVgi_54k" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/SILVVgi_54k/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 8" loading="lazy"><span>Edición de video 08</span></a>
-        <a class="video-project" href="https://youtu.be/oWXFEZwl7w4" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/oWXFEZwl7w4/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 9" loading="lazy"><span>Edición de video 09</span></a>
-        <a class="video-project video-project--music" href="https://www.youtube.com/watch?v=OhKCJNfljZg" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/OhKCJNfljZg/hqdefault.jpg" alt="Vista previa de video musical" loading="lazy"><span>Video musical</span></a>
-        <a class="video-project video-project--music" href="https://www.youtube.com/watch?v=0SlmjmnRM-U" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/0SlmjmnRM-U/hqdefault.jpg" alt="Vista previa de video musical" loading="lazy"><span>Video musical</span></a>
+        <a class="video-project" href="https://youtu.be/aYXkjrQC-d8" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-aYXkjrQC-d8.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 1" loading="lazy"><span>Edición de video 01</span></a>
+        <a class="video-project" href="https://youtu.be/S3wsr9z_HiQ" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-S3wsr9z_HiQ.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 2" loading="lazy"><span>Edición de video 02</span></a>
+        <a class="video-project" href="https://youtu.be/0wTnPC1RSEs" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-0wTnPC1RSEs.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 3" loading="lazy"><span>Edición de video 03</span></a>
+        <a class="video-project" href="https://youtu.be/vgN74ORo3Ps" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-vgN74ORo3Ps.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 4" loading="lazy"><span>Edición de video 04</span></a>
+        <a class="video-project" href="https://youtu.be/3OJkbQ-pacA" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-3OJkbQ-pacA.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 5" loading="lazy"><span>Edición de video 05</span></a>
+        <a class="video-project" href="https://youtu.be/TiEXLQP_S88" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TiEXLQP_S88.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 6" loading="lazy"><span>Edición de video 06</span></a>
+        <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TbbJYoKwgJw.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 7" loading="lazy"><span>Edición de video 07</span></a>
+        <a class="video-project" href="https://youtu.be/SILVVgi_54k" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-SILVVgi_54k.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 8" loading="lazy"><span>Edición de video 08</span></a>
+        <a class="video-project" href="https://youtu.be/oWXFEZwl7w4" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-oWXFEZwl7w4.jpg" decoding="async" alt="Vista previa del proyecto audiovisual 9" loading="lazy"><span>Edición de video 09</span></a>
+        <a class="video-project video-project--music" href="https://www.youtube.com/watch?v=OhKCJNfljZg" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-OhKCJNfljZg.jpg" decoding="async" alt="Vista previa de video musical" loading="lazy"><span>Video musical</span></a>
+        <a class="video-project video-project--music" href="https://www.youtube.com/watch?v=0SlmjmnRM-U" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-0SlmjmnRM-U.jpg" decoding="async" alt="Vista previa de video musical" loading="lazy"><span>Video musical</span></a>
       </div>
     </div>
 
@@ -223,12 +225,12 @@
         <button class="video-showcase-close" id="brandShowcaseClose" type="button" aria-label="Cerrar proyectos de branding">Cerrar ×</button>
       </div>
       <div class="brand-projects-grid">
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-01.png" data-title="Pesque x Maxsport"><img src="assets/brand-showcase/project-01.png" alt="Presentación Pesque y Maxsport" loading="lazy"><span><strong>Pesque x Maxsport</strong><small>Brochure deportivo</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-02.png" data-title="Personalidad de una marca"><img src="assets/brand-showcase/project-02.png" alt="Guía de personalidad y arquetipos de marca" loading="lazy"><span><strong>Personalidad de una marca</strong><small>Branding y estrategia</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-03.png" data-title="Lil Jay"><img src="assets/brand-showcase/project-03.png" alt="Proyecto visual Lil Jay" loading="lazy"><span><strong>Lil Jay</strong><small>Dirección visual</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-04.png" data-title="Isotipo tropical"><img src="assets/brand-showcase/project-04.png" alt="Diseño de isotipo tropical" loading="lazy"><span><strong>Isotipo tropical</strong><small>Identidad visual</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-05.png" data-title="Manual de identidad visual"><img src="assets/brand-showcase/project-05.png" alt="Manual de identidad visual" loading="lazy"><span><strong>Manual de identidad visual</strong><small>Manual de marca</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-06.png" data-title="Mr. Bondiolo"><img src="assets/brand-showcase/project-06.png" alt="Manual de marca Mr. Bondiolo" loading="lazy"><span><strong>Mr. Bondiolo</strong><small>Manual estratégico</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-01.png" data-title="Pesque x Maxsport"><img src="assets/previews/project-01.webp" decoding="async" alt="Presentación Pesque y Maxsport" loading="lazy"><span><strong>Pesque x Maxsport</strong><small>Brochure deportivo</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-02.png" data-title="Personalidad de una marca"><img src="assets/previews/project-02.webp" decoding="async" alt="Guía de personalidad y arquetipos de marca" loading="lazy"><span><strong>Personalidad de una marca</strong><small>Branding y estrategia</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-03.png" data-title="Lil Jay"><img src="assets/previews/project-03.webp" decoding="async" alt="Proyecto visual Lil Jay" loading="lazy"><span><strong>Lil Jay</strong><small>Dirección visual</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-04.png" data-title="Isotipo tropical"><img src="assets/previews/project-04.webp" decoding="async" alt="Diseño de isotipo tropical" loading="lazy"><span><strong>Isotipo tropical</strong><small>Identidad visual</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-05.png" data-title="Manual de identidad visual"><img src="assets/previews/project-05.webp" decoding="async" alt="Manual de identidad visual" loading="lazy"><span><strong>Manual de identidad visual</strong><small>Manual de marca</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-06.png" data-title="Mr. Bondiolo"><img src="assets/previews/project-06.webp" decoding="async" alt="Manual de marca Mr. Bondiolo" loading="lazy"><span><strong>Mr. Bondiolo</strong><small>Manual estratégico</small></span></button>
       </div>
     </div>
     <div class="video-showcase brand-showcase" id="designShowcase" hidden>
@@ -241,14 +243,14 @@
         <button class="video-showcase-close" id="designShowcaseClose" type="button" aria-label="Cerrar diseños">Cerrar ×</button>
       </div>
       <div class="brand-projects-grid">
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-08.png" data-title="Fanart para Crudo Means Raw"><img src="assets/brand-showcase/project-08.png" alt="Fanart para Crudo Means Raw" loading="lazy"><span><strong>Fanart para Crudo Means Raw</strong><small>Fanart</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-09.png" data-title="Juan Duque - Profe Meets"><img src="assets/brand-showcase/project-09.png" alt="Pieza promocional Juan Duque y Profe Meets" loading="lazy"><span><strong>Juan Duque - Profe Meets</strong><small>Stream flyer</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-10.png" data-title="Un parche de antes"><img src="assets/brand-showcase/project-10.png" alt="Pieza promocional Un parche de antes" loading="lazy"><span><strong>Un parche de antes</strong><small>Flyer promocional</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-4.jpg" data-title="Si te ve"><img src="assets/brand-showcase/design-4.jpg" alt="Portada musical Si te ve" loading="lazy"><span><strong>Si te ve</strong><small>Portada musical</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-1.jpg" data-title="Smoke Party 3.0"><img src="assets/brand-showcase/design-1.jpg" alt="Flyer Smoke Party 3.0" loading="lazy"><span><strong>Smoke Party 3.0</strong><small>Flyer para chiva rumbera</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-2.jpg" data-title="Chiva Rumbera"><img src="assets/brand-showcase/design-2.jpg" alt="Flyer Chiva Rumbera" loading="lazy"><span><strong>Chiva Rumbera</strong><small>Flyer para chiva rumbera</small></span></button>
-        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-3.jpg" data-title="Black and White"><img src="assets/brand-showcase/design-3.jpg" alt="Flyer Black and White" loading="lazy"><span><strong>Black and White</strong><small>Flyer para chiva rumbera</small></span></button>
-        <button class="brand-project brand-project--pair" type="button" data-image="assets/brand-showcase/og-chava-cover.jpg" data-image-secondary="assets/brand-showcase/og-chava-thumbnail.png" data-title="OG Chava — Diseño de portada y miniatura"><div class="brand-project-pair"><img src="assets/brand-showcase/og-chava-cover.jpg" alt="Portada musical de OG Chava" loading="lazy"><img src="assets/brand-showcase/og-chava-thumbnail.png" alt="Miniatura de OG Chava" loading="lazy"></div><span><strong>OG Chava</strong><small>Diseño de portada y miniatura</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-08.png" data-title="Fanart para Crudo Means Raw"><img src="assets/previews/project-08.webp" decoding="async" alt="Fanart para Crudo Means Raw" loading="lazy"><span><strong>Fanart para Crudo Means Raw</strong><small>Fanart</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-09.png" data-title="Juan Duque - Profe Meets"><img src="assets/previews/project-09.webp" decoding="async" alt="Pieza promocional Juan Duque y Profe Meets" loading="lazy"><span><strong>Juan Duque - Profe Meets</strong><small>Stream flyer</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-10.png" data-title="Un parche de antes"><img src="assets/previews/project-10.webp" decoding="async" alt="Pieza promocional Un parche de antes" loading="lazy"><span><strong>Un parche de antes</strong><small>Flyer promocional</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-4.jpg" data-title="Si te ve"><img src="assets/previews/design-4.webp" decoding="async" alt="Portada musical Si te ve" loading="lazy"><span><strong>Si te ve</strong><small>Portada musical</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-1.jpg" data-title="Smoke Party 3.0"><img src="assets/previews/design-1.webp" decoding="async" alt="Flyer Smoke Party 3.0" loading="lazy"><span><strong>Smoke Party 3.0</strong><small>Flyer para chiva rumbera</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-2.jpg" data-title="Chiva Rumbera"><img src="assets/previews/design-2.webp" decoding="async" alt="Flyer Chiva Rumbera" loading="lazy"><span><strong>Chiva Rumbera</strong><small>Flyer para chiva rumbera</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-3.jpg" data-title="Black and White"><img src="assets/previews/design-3.webp" decoding="async" alt="Flyer Black and White" loading="lazy"><span><strong>Black and White</strong><small>Flyer para chiva rumbera</small></span></button>
+        <button class="brand-project brand-project--pair" type="button" data-image="assets/brand-showcase/og-chava-cover.jpg" data-image-secondary="assets/brand-showcase/og-chava-thumbnail.png" data-title="OG Chava — Diseño de portada y miniatura"><div class="brand-project-pair"><img src="assets/previews/og-chava-cover.webp" decoding="async" alt="Portada musical de OG Chava" loading="lazy"><img src="assets/previews/og-chava-thumbnail.webp" decoding="async" alt="Miniatura de OG Chava" loading="lazy"></div><span><strong>OG Chava</strong><small>Diseño de portada y miniatura</small></span></button>
       </div>
     </div>
   </div>
@@ -272,13 +274,13 @@
 
     <p class="featured-intro reveal">Estos son algunos de los mejores trabajos que he realizado: una selección de proyectos en los que la edición, el diseño y la creatividad se encuentran.</p>
     <div class="brand-projects-grid featured-projects" id="featuredProjects">
-      <a class="video-project" href="https://youtu.be/TiEXLQP_S88" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TiEXLQP_S88/hqdefault.jpg" alt="Miniatura Minca Santa Marta día 2" loading="lazy"><span>Minca Santa Marta — Día 2</span></a>
-      <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TbbJYoKwgJw/hqdefault.jpg" alt="Miniatura House Tour Mansión West Santos" loading="lazy"><span>House Tour — Mansión West Santos</span></a>
-      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-03.png" data-title="Lil Jay"><img src="assets/brand-showcase/project-03.png" alt="Dirección visual Lil Jay" loading="lazy"><span><strong>Lil Jay</strong><small>Dirección visual</small></span></button>
-      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-05.png" data-title="Manual de identidad visual"><img src="assets/brand-showcase/project-05.png" alt="Manual de identidad visual" loading="lazy"><span><strong>Manual de identidad visual</strong><small>Manual de marca</small></span></button>
-      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-09.png" data-title="Juan Duque - Profe Meets"><img src="assets/brand-showcase/project-09.png" alt="Juan Duque y Profe Meets" loading="lazy"><span><strong>Juan Duque - Profe Meets</strong><small>Stream flyer</small></span></button>
-      <button class="brand-project featured-og" type="button" data-image="assets/brand-showcase/og-chava-cover.jpg" data-image-secondary="assets/brand-showcase/og-chava-thumbnail.png" data-title="OG Chava — Diseño de portada y miniatura"><div class="brand-project-pair"><img src="assets/brand-showcase/og-chava-cover.jpg" alt="Portada musical de OG Chava" loading="lazy"><img src="assets/brand-showcase/og-chava-thumbnail.png" alt="Miniatura de OG Chava" loading="lazy"></div><span><strong>OG Chava</strong><small>Diseño de portada y miniatura</small></span></button>
-      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-01.png" data-title="Pesque x Maxsport"><img src="assets/brand-showcase/project-01.png" alt="Presentación Pesque y Maxsport" loading="lazy"><span><strong>Pesque x Maxsport</strong><small>Brochure deportivo</small></span></button>
+      <a class="video-project" href="https://youtu.be/TiEXLQP_S88" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TiEXLQP_S88.jpg" decoding="async" alt="Miniatura Minca Santa Marta día 2" loading="lazy"><span>Minca Santa Marta — Día 2</span></a>
+      <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TbbJYoKwgJw.jpg" decoding="async" alt="Miniatura House Tour Mansión West Santos" loading="lazy"><span>House Tour — Mansión West Santos</span></a>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-03.png" data-title="Lil Jay"><img src="assets/previews/project-03.webp" decoding="async" alt="Dirección visual Lil Jay" loading="lazy"><span><strong>Lil Jay</strong><small>Dirección visual</small></span></button>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-05.png" data-title="Manual de identidad visual"><img src="assets/previews/project-05.webp" decoding="async" alt="Manual de identidad visual" loading="lazy"><span><strong>Manual de identidad visual</strong><small>Manual de marca</small></span></button>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-09.png" data-title="Juan Duque - Profe Meets"><img src="assets/previews/project-09.webp" decoding="async" alt="Juan Duque y Profe Meets" loading="lazy"><span><strong>Juan Duque - Profe Meets</strong><small>Stream flyer</small></span></button>
+      <button class="brand-project featured-og" type="button" data-image="assets/brand-showcase/og-chava-cover.jpg" data-image-secondary="assets/brand-showcase/og-chava-thumbnail.png" data-title="OG Chava — Diseño de portada y miniatura"><div class="brand-project-pair"><img src="assets/previews/og-chava-cover.webp" decoding="async" alt="Portada musical de OG Chava" loading="lazy"><img src="assets/previews/og-chava-thumbnail.webp" decoding="async" alt="Miniatura de OG Chava" loading="lazy"></div><span><strong>OG Chava</strong><small>Diseño de portada y miniatura</small></span></button>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-01.png" data-title="Pesque x Maxsport"><img src="assets/previews/project-01.webp" decoding="async" alt="Presentación Pesque y Maxsport" loading="lazy"><span><strong>Pesque x Maxsport</strong><small>Brochure deportivo</small></span></button>
     </div>
   </div>
 </section>
