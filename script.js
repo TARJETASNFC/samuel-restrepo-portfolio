@@ -73,6 +73,11 @@ const IMG_BASE = 'assets/portfolio/';
       if(progress<100){requestAnimationFrame(tick);return}
       if(!ready || reduced){setTimeout(finish,180);return}
       const framed = window.matchMedia('(min-width:1100px) and (min-aspect-ratio:4/3)').matches;
+      if(!framed){
+        loaderEl.classList.add('is-mobile-transition');
+        setTimeout(finish,550);
+        return;
+      }
       const widthZoom=window.innerWidth/(scene.offsetWidth*.3965);
       const heightZoom=window.innerHeight/(scene.offsetHeight*.367);
       const zoom=framed?Math.min(widthZoom,heightZoom)*.82:Math.max(widthZoom,heightZoom)*1.07;
@@ -89,19 +94,37 @@ const IMG_BASE = 'assets/portfolio/';
 /* Keep the full reel off the initial network queue; show lightweight posters first. */
 (function deferredFilmstrip(){
   const videos=[...document.querySelectorAll('.about-filmstrip video[data-src]')];
-  if(!videos.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!videos.length) return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const active=new WeakSet();
+  function loadVideo(video){
+    if(!video.hasAttribute('src')){video.preload='auto';video.src=video.dataset.src;video.load();}
+  }
   function play(video){
-    if(!video.hasAttribute('src')){video.src=video.dataset.src;video.load();}
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;
+    loadVideo(video);
     video.play().catch(()=>{});
   }
+  videos.forEach(video=>{
+    video.setAttribute('muted','');
+    video.setAttribute('playsinline','');
+    video.setAttribute('webkit-playsinline','');
+    if(!reduced) video.autoplay=true;
+    video.addEventListener('canplay',()=>{if(active.has(video)&&!reduced)video.play().catch(()=>{});});
+    video.addEventListener('click',()=>{active.add(video);play(video);});
+  });
+  if(reduced)return;
   if(!('IntersectionObserver' in window)){videos.forEach(play);return}
+  const preloader=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{if(isIntersecting){loadVideo(target);preloader.unobserve(target);}});
+  },{rootMargin:'240px 80px',threshold:0});
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(({target,isIntersecting})=>{
-      if(isIntersecting) play(target);
-      else target.pause();
+      if(isIntersecting){active.add(target);play(target);}
+      else {active.delete(target);target.pause();}
     });
-  },{rootMargin:'240px 80px',threshold:0});
-  videos.forEach(video=>observer.observe(video));
+  },{threshold:.1});
+  videos.forEach(video=>{preloader.observe(video);observer.observe(video);});
 })();
 
 /* Warm the tiny local thumbnails just before visitors reach the service cards. */
@@ -261,6 +284,15 @@ const IMG_BASE = 'assets/portfolio/';
 /* ============================================================
    REVEAL ON SCROLL
    ============================================================ */
+function showServiceOnMobile(card, showcase){
+  if(!window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches)return true;
+  const wasOpen=!showcase.hidden;
+  document.querySelectorAll('.service-card--interactive[aria-controls]').forEach(other=>{
+    const panel=document.getElementById(other.getAttribute('aria-controls'));
+    if(panel){panel.hidden=true;other.setAttribute('aria-expanded','false');}
+  });
+  return !wasOpen;
+}
 (function videoShowcase(){
   const card = document.getElementById('videoServiceCard');
   const showcase = document.getElementById('videoShowcase');
@@ -268,6 +300,7 @@ const IMG_BASE = 'assets/portfolio/';
   if(!card || !showcase || !close) return;
 
   function openShowcase(){
+    if(!showServiceOnMobile(card,showcase))return;
     showcase.hidden = false;
     card.setAttribute('aria-expanded','true');
     requestAnimationFrame(()=> showcase.scrollIntoView({ behavior:'smooth', block:'nearest' }));
@@ -293,6 +326,8 @@ const IMG_BASE = 'assets/portfolio/';
   const previewTitle = document.getElementById('brandPreviewTitle');
   const previewPdf = document.getElementById('brandPreviewPdf');
   const previewPdfLink = document.getElementById('brandPreviewPdfLink');
+  const mobilePages = document.getElementById('brandPreviewMobilePages');
+  const mobilePdfCounts={'pesque-maxsport':8,'lil-jay':4,'manual-identidad':15};
   const pdfPaths = {
     'assets/brand-showcase/project-01.png':'assets/brand-showcase/pesque-maxsport.pdf',
     'assets/brand-showcase/project-03.png':'assets/brand-showcase/lil-jay.pdf',
@@ -307,6 +342,7 @@ const IMG_BASE = 'assets/portfolio/';
   const closeShowcaseBtn = document.getElementById(closeId);
   if(!card || !showcase || !closeShowcaseBtn) return;
   function openShowcase(){
+    if(!showServiceOnMobile(card,showcase))return;
     showcase.hidden = false;
     card.setAttribute('aria-expanded','true');
     requestAnimationFrame(()=> showcase.scrollIntoView({ behavior:'smooth', block:'nearest' }));
@@ -326,13 +362,40 @@ const IMG_BASE = 'assets/portfolio/';
   }
   function openPreview(project){
     const pdfPath = pdfPaths[project.dataset.image];
+    const useMobilePdf=!!pdfPath && window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches;
     preview.classList.toggle('has-pdf', !!pdfPath);
-    previewPdf.hidden = !pdfPath;
+    preview.classList.toggle('has-mobile-pdf',useMobilePdf);
+    previewPdf.hidden = !pdfPath || useMobilePdf;
+    mobilePages.hidden = !useMobilePdf;
+    mobilePages.replaceChildren();
     previewPdfLink.hidden = !pdfPath;
-    if(pdfPath){ previewPdf.src = pdfPath; previewPdfLink.href = pdfPath; }
+    if(pdfPath){
+      previewPdfLink.href=pdfPath;
+      if(useMobilePdf){
+        previewPdf.removeAttribute('src');
+        const slug=pdfPath.split('/').pop().replace('.pdf','');
+        const count=mobilePdfCounts[slug] || 0;
+        for(let page=1;page<=count;page++){
+          const figure=document.createElement('figure');
+          const img=document.createElement('img');
+          img.src='assets/pdf-pages/'+slug+'-'+String(page).padStart(2,'0')+'.webp';
+          img.alt=project.dataset.title+' — página '+page+' de '+count;
+          img.loading=page===1?'eager':'lazy';
+          img.decoding='async';
+          img.width=slug==='manual-identidad'?1131:1600;
+          img.height=slug==='manual-identidad'?1600:900;
+          const caption=document.createElement('figcaption');
+          caption.textContent='Página '+page+' de '+count;
+          figure.append(img,caption);
+          mobilePages.append(figure);
+        }
+        mobilePages.scrollTop=0;
+      }else previewPdf.src=pdfPath;
+    }
     else { previewPdf.removeAttribute('src'); previewPdfLink.removeAttribute('href'); }
     const image = project.querySelector('img');
-    previewImg.src = project.dataset.image;
+    if(pdfPath) previewImg.removeAttribute('src');
+    else previewImg.src = project.dataset.image;
     previewImg.alt = image.alt;
     secondaryImg.hidden = !project.dataset.imageSecondary;
     if(project.dataset.imageSecondary) secondaryImg.src = project.dataset.imageSecondary;
@@ -344,6 +407,8 @@ const IMG_BASE = 'assets/portfolio/';
   }
   function closePreview(){
     previewPdf.removeAttribute('src');
+    mobilePages.replaceChildren();
+    mobilePages.hidden=true;
     preview.classList.remove('is-open');
     preview.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';

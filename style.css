@@ -172,9 +172,11 @@ button{ font-family:inherit; cursor:pointer; }
 .studio-screen .loader-pct{font-size:clamp(6px,1.1cqw,16px)}
 .studio-instagram-mask{position:absolute;left:22%;top:46.7%;width:13.5%;height:2.4%;display:flex;align-items:center;justify-content:center;background:#0a080d;color:#aaa1b5;font-family:Helvetica,Arial,sans-serif;font-size:.55cqw;letter-spacing:.02em;transform:rotate(1deg);white-space:nowrap}
 .studio-loader.is-zooming .studio-scene{transform:translate(-50%,-50%) scale(var(--studio-zoom,3.1)) translate(-11.2%, -5.55%)}
+.studio-loader.is-mobile-transition .studio-scene{transform:translate(-50%,-50%) scale(1.16) translate(-3%,-1.5%);opacity:.4;transition:transform .65s ease,opacity .65s ease}
 .studio-skip{position:absolute;right:22px;bottom:22px;z-index:2;border:1px solid rgba(179,99,255,.38);background:#160b20;color:var(--ink);padding:10px 15px;font:600 12px Helvetica,Arial,sans-serif;text-transform:uppercase;cursor:pointer}
 .studio-skip:hover{color:var(--violet);border-color:var(--violet)}
 .studio-loader.is-zooming .studio-skip{opacity:0;pointer-events:none}
+.studio-loader.is-mobile-transition .studio-skip{opacity:0;pointer-events:none}
 .studio-loader:not(.scene-ready) .studio-scene-image,.studio-loader:not(.scene-ready) .studio-instagram-mask{visibility:hidden}
 .studio-loader:not(.scene-ready) .studio-screen{left:0;top:0;width:100%;height:100%;background:none}
 .studio-loader:not(.scene-ready) .studio-screen .loader-name{font-size:clamp(28px,6vw,64px)}
@@ -656,6 +658,22 @@ button{ font-family:inherit; cursor:pointer; }
 .brand-preview.has-pdf .brand-preview-panel{width:min(1100px,90vw)}
 #brandPreviewPdf{width:100%;height:70vh;border:0;border-radius:10px;background:#111}
 #brandPreviewPdf[hidden],.pdf-view-link[hidden]{display:none}
+.pdf-mobile-pages[hidden]{display:none}
+.about-mobile-hint{display:none}
+@media(max-width:900px){
+  .about-mobile-hint{display:block;margin:12px auto 6px;max-width:340px;font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:500;line-height:1.5;color:var(--ink-dim)}
+  .about-filmstrip{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--violet) transparent}
+  .about-filmstrip video{cursor:pointer}
+  .video-showcase{scroll-margin-top:80px}
+}
+.brand-preview.has-mobile-pdf{display:flex;align-items:stretch;justify-content:center;padding:54px 12px 16px;overflow:hidden}
+.brand-preview.has-mobile-pdf .brand-preview-panel{display:flex;flex-direction:column;width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;gap:10px;text-align:center}
+.brand-preview.has-mobile-pdf #brandPreviewTitle{order:-1;margin:0;font-size:13px}
+.brand-preview.has-mobile-pdf .pdf-mobile-pages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;text-align:center}
+.brand-preview.has-mobile-pdf .pdf-mobile-pages figure{margin:0 0 14px;display:block}
+.brand-preview.has-mobile-pdf .pdf-mobile-pages img{width:100%;height:auto;max-height:none;display:block;background:#0d0812;border-radius:0;box-shadow:none}
+.brand-preview.has-mobile-pdf .pdf-mobile-pages figcaption{font-family:Helvetica,Arial,sans-serif;color:var(--ink-dim);font-size:11px;padding-top:7px}
+.brand-preview.has-mobile-pdf .pdf-view-link{margin-top:0;padding:7px 0;font-size:12px}
 .pdf-view-link{display:inline-block;margin-top:12px;color:var(--violet);font-size:14px;text-decoration:underline}
 .brand-preview-close{position:fixed;top:22px;right:28px;width:42px;height:42px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:#050505;color:#fff;font-size:27px;line-height:1;cursor:pointer}
 .brand-preview-close:hover{border-color:var(--violet);color:var(--violet)}
