@@ -292,7 +292,7 @@ button{ font-family:inherit; cursor:pointer; }
 }
 .hero-name{ margin:0; font-family:var(--f-display); font-weight:400; text-transform:uppercase;
   font-size:clamp(52px,11vw,132px); line-height:.92; letter-spacing:-.01em; }
-.hero-name span{ display:block; }
+.hero-name > span{ display:block; }
 
 .glitch-wrap{ position:relative; display:block; }
 .glitch-wrap::before, .glitch-wrap::after{
@@ -563,7 +563,17 @@ button{ font-family:inherit; cursor:pointer; }
   font-family:var(--f-display); font-weight:400; text-transform:uppercase;
   font-size:clamp(38px,7vw,84px); line-height:1.02; margin:0 0 46px;
 }
-.cta-title span{ color:transparent; -webkit-text-stroke:2px var(--violet); }
+.cta-title > span:not(.title-led-letter){ color:transparent; -webkit-text-stroke:2px var(--violet); }
+
+/* Individual LED glow follows the mouse without changing the title layout. */
+@media (any-hover:hover) and (any-pointer:fine){
+  .title-led-letter:hover{
+    color:var(--orchid); -webkit-text-stroke:0;
+    text-shadow:0 0 .07em #e7bcff,0 0 .2em var(--violet),0 0 .42em var(--violet);
+  }
+  .hero-name .glitch-wrap::before,.hero-name .glitch-wrap::after{pointer-events:none}
+  .hero-name .glitch-wrap:hover::before,.hero-name .glitch-wrap:hover::after{opacity:0}
+}
 
 /* ============================================================
    FOOTER

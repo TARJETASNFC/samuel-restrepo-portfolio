@@ -242,6 +242,39 @@ const IMG_BASE = 'assets/portfolio/';
   setInterval(fire, 3200);
 })();
 
+/* Hover each title letter independently, preserving words and existing markup. */
+(function titleLedHover(){
+  const mouse=window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const selector='.hero-name, #sobre-mi .about-heading h2, #servicios .section-title, #galeria .section-title, .testimonials .section-title, #proceso .section-title, #contacto .cta-title';
+  const segmenter=typeof Intl.Segmenter==='function' ? new Intl.Segmenter('es',{granularity:'grapheme'}) : null;
+  function prepare(){
+    if(!mouse.matches)return;
+    document.querySelectorAll(selector).forEach(title=>{
+      if(title.dataset.ledReady)return;
+      title.dataset.ledReady='true';
+      title.setAttribute('aria-label',title.innerText.replace(/\s+/g,' ').trim());
+      const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+      const nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(node=>{
+        if(!node.data.trim())return;
+        const chars=segmenter ? Array.from(segmenter.segment(node.data),part=>part.segment) : Array.from(node.data);
+        const fragment=document.createDocumentFragment();
+        chars.forEach(char=>{
+          if(!/\p{L}/u.test(char)){fragment.append(char);return;}
+          const letter=document.createElement('span');
+          letter.className='title-led-letter';
+          letter.textContent=char;
+          fragment.append(letter);
+        });
+        node.replaceWith(fragment);
+      });
+    });
+  }
+  prepare();
+  if(mouse.addEventListener)mouse.addEventListener('change',prepare);
+})();
+
 /* ============================================================
    HERO IMAGE STACK — MOUSE PARALLAX
    ============================================================ */
