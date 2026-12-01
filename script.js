@@ -40,28 +40,50 @@ const IMG_BASE = 'assets/portfolio/';
   const loaderEl = document.getElementById('loader');
   const barFill = document.getElementById('loaderBarFill');
   const pct = document.getElementById('loaderPct');
-  const nameEl = document.querySelector('.loader-name');
-
-  let p = 0;
-  requestAnimationFrame(()=> loaderEl.classList.add('is-filled'));
-
-  const iv = setInterval(()=>{
-    p += Math.random()*18;
-    if(p>=100){ p=100; clearInterval(iv); }
-    barFill.style.width = p+'%';
-    pct.textContent = String(Math.floor(p)).padStart(2,'0')+'%';
-    if(p===100){
-      setTimeout(()=>{
-        loaderEl.classList.add('is-done');
-        document.body.style.overflow = '';
-      }, 380);
-    }
-  }, 90);
-
+  const scene = document.getElementById('studioScene');
+  const sceneImage = document.getElementById('studioSceneImage');
+  const skip = document.getElementById('studioSkip');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let finished = false, started = false, ready = false;
   document.body.style.overflow = 'hidden';
-  window.addEventListener('load', ()=>{
-    setTimeout(()=>{ document.body.style.overflow=''; }, 1600);
-  });
+  function finish(){
+    if(finished) return;
+    finished = true;
+    loaderEl.classList.add('is-done');
+    loaderEl.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  function sceneReady(){
+    if(sceneImage.naturalWidth){ready=true;loaderEl.classList.add('scene-ready')}
+  }
+  if(sceneImage.complete) sceneReady();
+  else sceneImage.addEventListener('load',sceneReady,{once:true});
+  skip.addEventListener('click',finish);
+  requestAnimationFrame(()=> loaderEl.classList.add('is-filled'));
+  function start(){
+    if(started || finished)return;
+    started=true;
+    const startTime=performance.now();
+    const duration=reduced?350:1500;
+    function tick(now){
+      if(finished)return;
+      const progress=Math.min(100,Math.round((now-startTime)/duration*100));
+      barFill.style.width=progress+'%';
+      pct.textContent=String(progress).padStart(2,'0')+'%';
+      if(progress<100){requestAnimationFrame(tick);return}
+      if(!ready || reduced){setTimeout(finish,180);return}
+      const framed = window.matchMedia('(min-width:1100px) and (min-aspect-ratio:4/3)').matches;
+      const widthZoom=window.innerWidth/(scene.offsetWidth*.3965);
+      const heightZoom=window.innerHeight/(scene.offsetHeight*.367);
+      const zoom=framed?Math.min(widthZoom,heightZoom)*.82:Math.max(widthZoom,heightZoom)*1.07;
+      scene.style.setProperty('--studio-zoom',zoom);
+      setTimeout(()=>{if(!finished){loaderEl.classList.add('is-zooming');setTimeout(finish,1050)}},170);
+    }
+    requestAnimationFrame(tick);
+  }
+  if(ready || reduced) start();
+  else {sceneImage.addEventListener('load',start,{once:true});sceneImage.addEventListener('error',start,{once:true});setTimeout(start,1200)}
+  setTimeout(finish,4200);
 })();
 
 /* ============================================================
@@ -208,6 +230,102 @@ const IMG_BASE = 'assets/portfolio/';
 /* ============================================================
    REVEAL ON SCROLL
    ============================================================ */
+(function videoShowcase(){
+  const card = document.getElementById('videoServiceCard');
+  const showcase = document.getElementById('videoShowcase');
+  const close = document.getElementById('videoShowcaseClose');
+  if(!card || !showcase || !close) return;
+
+  function openShowcase(){
+    showcase.hidden = false;
+    card.setAttribute('aria-expanded','true');
+    requestAnimationFrame(()=> showcase.scrollIntoView({ behavior:'smooth', block:'nearest' }));
+  }
+  function closeShowcase(event){
+    if(event) event.stopPropagation();
+    showcase.hidden = true;
+    card.setAttribute('aria-expanded','false');
+    card.focus({ preventScroll:true });
+  }
+
+  card.addEventListener('click', openShowcase);
+  card.addEventListener('keydown', event=>{
+    if(event.key==='Enter' || event.key===' '){ event.preventDefault(); openShowcase(); }
+  });
+  close.addEventListener('click', closeShowcase);
+})();
+
+(function brandShowcase(){
+  const preview = document.getElementById('brandPreview');
+  const previewImg = document.getElementById('brandPreviewImg');
+  const secondaryImg = document.getElementById('brandPreviewSecondary');
+  const previewTitle = document.getElementById('brandPreviewTitle');
+  const previewPdf = document.getElementById('brandPreviewPdf');
+  const previewPdfLink = document.getElementById('brandPreviewPdfLink');
+  const pdfPaths = {
+    'assets/brand-showcase/project-01.png':'assets/brand-showcase/pesque-maxsport.pdf',
+    'assets/brand-showcase/project-03.png':'assets/brand-showcase/lil-jay.pdf',
+    'assets/brand-showcase/project-05.png':'assets/brand-showcase/manual-identidad.pdf'
+  };
+  const closePreviewBtn = document.getElementById('brandPreviewClose');
+  if(!preview || !previewImg || !previewTitle || !closePreviewBtn) return;
+
+  function bindShowcase(cardId, showcaseId, closeId){
+  const card = document.getElementById(cardId);
+  const showcase = document.getElementById(showcaseId);
+  const closeShowcaseBtn = document.getElementById(closeId);
+  if(!card || !showcase || !closeShowcaseBtn) return;
+  function openShowcase(){
+    showcase.hidden = false;
+    card.setAttribute('aria-expanded','true');
+    requestAnimationFrame(()=> showcase.scrollIntoView({ behavior:'smooth', block:'nearest' }));
+  }
+  function closeShowcase(event){
+    if(event) event.stopPropagation();
+    showcase.hidden = true;
+    card.setAttribute('aria-expanded','false');
+    card.focus({ preventScroll:true });
+  }
+  card.addEventListener('click', openShowcase);
+  card.addEventListener('keydown', event=>{
+    if(event.key==='Enter' || event.key===' '){ event.preventDefault(); openShowcase(); }
+  });
+  closeShowcaseBtn.addEventListener('click', closeShowcase);
+  showcase.querySelectorAll('.brand-project').forEach(project=> project.addEventListener('click', ()=> openPreview(project)));
+  }
+  function openPreview(project){
+    const pdfPath = pdfPaths[project.dataset.image];
+    preview.classList.toggle('has-pdf', !!pdfPath);
+    previewPdf.hidden = !pdfPath;
+    previewPdfLink.hidden = !pdfPath;
+    if(pdfPath){ previewPdf.src = pdfPath; previewPdfLink.href = pdfPath; }
+    else { previewPdf.removeAttribute('src'); previewPdfLink.removeAttribute('href'); }
+    const image = project.querySelector('img');
+    previewImg.src = project.dataset.image;
+    previewImg.alt = image.alt;
+    secondaryImg.hidden = !project.dataset.imageSecondary;
+    if(project.dataset.imageSecondary) secondaryImg.src = project.dataset.imageSecondary;
+    preview.classList.toggle('has-pair', !!project.dataset.imageSecondary);
+    previewTitle.textContent = project.dataset.title;
+    preview.classList.add('is-open');
+    preview.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePreview(){
+    previewPdf.removeAttribute('src');
+    preview.classList.remove('is-open');
+    preview.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  bindShowcase('brandServiceCard','brandShowcase','brandShowcaseClose');
+  bindShowcase('designServiceCard','designShowcase','designShowcaseClose');
+  document.querySelectorAll('#featuredProjects .brand-project').forEach(project=> project.addEventListener('click', ()=> openPreview(project)));
+  closePreviewBtn.addEventListener('click', closePreview);
+  preview.addEventListener('click', event=>{ if(event.target === preview) closePreview(); });
+  document.addEventListener('keydown', event=>{ if(event.key==='Escape' && preview.classList.contains('is-open')) closePreview(); });
+})();
+
 (function reveal(){
   const items = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
@@ -253,16 +371,32 @@ const IMG_BASE = 'assets/portfolio/';
 (function processLine(){
   const track = document.querySelector('.process-track');
   const fillEl = document.getElementById('processFill');
-  if(!track) return;
+  if(!track || !fillEl) return;
+  const steps = [...track.querySelectorAll('.process-step')];
+  if(steps.length < 2) return;
+  function sizeLine(){
+    const first = steps[0], last = steps[steps.length-1];
+    const mobile = window.matchMedia('(max-width:900px)').matches;
+    const length = mobile ? last.offsetTop-first.offsetTop : last.offsetLeft-first.offsetLeft;
+    track.style.setProperty('--process-length',length+'px');
+    steps.forEach(step=>{
+      const distance = mobile ? step.offsetTop-first.offsetTop : step.offsetLeft-first.offsetLeft;
+      step.style.setProperty('--step-delay',(length ? distance/length*2.4 : 0)+'s');
+    });
+  }
+  sizeLine();
+  window.addEventListener('resize',sizeLine);
+  if(document.fonts) document.fonts.ready.then(sizeLine);
+  if(typeof ResizeObserver !== 'undefined') new ResizeObserver(sizeLine).observe(track);
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
-        fillEl.style.width = '100%';
+        track.classList.add('is-progressing');
         io.unobserve(entry.target);
       }
     });
   }, { threshold:0.4 });
-  io.observe(track);
+  io.observe(steps[0]);
 })();
 
 /* ============================================================
@@ -271,7 +405,33 @@ const IMG_BASE = 'assets/portfolio/';
 (function marquee(){
   const track = document.getElementById('clientsTrack');
   if(!track) return;
-  track.innerHTML += track.innerHTML;
+  const names = [...track.children].map(item=>item.cloneNode(true));
+  if(!names.length) return;
+  const group = document.createElement('div');
+  group.className = 'clients-track-group';
+  track.replaceChildren(group);
+  names.forEach(name=>group.append(name.cloneNode(true)));
+  function refresh(){
+    const width = track.parentElement.clientWidth;
+    if(!width) return;
+    const clone = track.querySelector('.clients-track-group[aria-hidden="true"]');
+    if(clone && group.offsetWidth >= width) return;
+    if(clone) clone.remove();
+    while(group.offsetWidth < width + 60){
+      names.forEach(name=>{
+        const repeated = name.cloneNode(true);
+        repeated.setAttribute('aria-hidden','true');
+        group.append(repeated);
+      });
+    }
+    const duplicate = group.cloneNode(true);
+    duplicate.setAttribute('aria-hidden','true');
+    track.append(duplicate);
+    track.style.setProperty('--marquee-duration', (group.offsetWidth / 65) + 's');
+  }
+  refresh();
+  if(document.fonts) document.fonts.ready.then(refresh);
+  window.addEventListener('resize', refresh);
 })();
 
 /* ============================================================
@@ -389,6 +549,29 @@ const IMG_BASE = 'assets/portfolio/';
    ============================================================ */
 document.getElementById('year').textContent = new Date().getFullYear();
 
+(function startProject(){
+  const link = document.getElementById('startProjectInstagram');
+  const note = document.getElementById('projectContactNote');
+  if(!link || !note) return;
+  const message = 'Hola, ¿cómo estás Samuel? Quiero trabajar contigo.';
+  link.addEventListener('click', ()=>{
+    function copied(){ note.textContent = 'Mensaje copiado. Pégalo en tu chat de Instagram.'; }
+    function fallback(){
+      const field = document.createElement('textarea');
+      field.value = message;
+      field.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(field);
+      field.select();
+      const success = document.execCommand('copy');
+      field.remove();
+      if(success) copied();
+      else note.textContent = message;
+    }
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(message).then(copied, fallback);
+    else fallback();
+  });
+})();
+
 /* ============================================================
    SMOOTH ANCHOR SCROLL (with nav offset)
    ============================================================ */
@@ -399,7 +582,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     const target = document.querySelector(id);
     if(!target) return;
     e.preventDefault();
-    const y = target.getBoundingClientRect().top + window.scrollY - 70;
+    const edge = window.matchMedia('(min-width:1100px) and (min-aspect-ratio:4/3)').matches ? document.getElementById('nav').getBoundingClientRect().top : 0;
+    const y = target.getBoundingClientRect().top + window.scrollY - edge - 70;
     window.scrollTo({ top:y, behavior:'smooth' });
   });
 });

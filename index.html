@@ -15,15 +15,23 @@
 <body>
 
 <!-- ============ LOADER ============ -->
-<div class="loader" id="loader">
-  <div class="loader-inner">
-    <span class="loader-tag">SR // SYSTEM</span>
-    <div class="loader-name">
-      <span data-loader-fill>SAMUEL RESTREPO</span>
+<div class="loader studio-loader" id="loader" aria-label="Cargando el portafolio">
+  <div class="studio-scene" id="studioScene">
+    <img class="studio-scene-image" id="studioSceneImage" src="assets/studio-intro.webp" alt="" fetchpriority="high" decoding="async">
+    <div class="studio-instagram-mask" aria-hidden="true">PORTAFOLIO CREATIVO · MEDELLÍN</div>
+    <div class="loader-inner studio-screen">
+      <span class="loader-tag">SR // PORTAFOLIO</span>
+      <div class="loader-name">
+        <span data-loader-fill>SAMUEL RESTREPO</span>
+      </div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+      <span class="loader-pct" id="loaderPct">00%</span>
     </div>
-    <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
-    <span class="loader-pct" id="loaderPct">00%</span>
   </div>
+  <button class="studio-skip" id="studioSkip" type="button">Omitir intro</button>
+</div>
+<div class="studio-room-frame" aria-hidden="true">
+  <img src="assets/studio-frame-complete.webp" alt="" decoding="async">
 </div>
 
 <!-- ============ CUSTOM CURSOR ============ -->
@@ -49,7 +57,7 @@
     <a href="#proceso"><span class="n">04</span>Proceso</a>
     <a href="#contacto"><span class="n">05</span>Contacto</a>
   </nav>
-  <a href="#contacto" class="nav-cta">Hablemos</a>
+  <a href="https://www.instagram.com/_sr.11__/" class="nav-cta" target="_blank" rel="noopener noreferrer">Hablemos</a>
   <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
     <span></span><span></span><span></span>
   </button>
@@ -69,8 +77,8 @@
 <section class="hero" id="hero">
   <div class="hero-bg">
     <div class="hero-grid"></div>
-    <div class="hero-glow hero-glow--green"></div>
-    <div class="hero-glow hero-glow--blue"></div>
+    <div class="hero-glow hero-glow--violet"></div>
+    <div class="hero-glow hero-glow--orchid"></div>
   </div>
 
   <div class="hud-frame">
@@ -98,7 +106,7 @@
         <span>Ver Portafolio</span>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>
-      <a href="#contacto" class="btn btn--ghost"><span>Contactar</span></a>
+      <a href="https://www.instagram.com/_sr.11__/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer"><span>Contactar</span></a>
     </div>
   </div>
 
@@ -124,7 +132,9 @@
 
 <!-- ============ SOBRE MI ============ -->
 <section class="about" id="sobre-mi">
-  <h2 class="sr-only">Selección de edición audiovisual</h2>
+  <div class="about-heading">
+    <h2>Crea tu marca personal conmigo</h2>
+  </div>
   <div class="about-filmstrip" aria-label="Selección de edición audiovisual">
     <video src="assets/about/1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 1"></video>
     <video src="assets/about/2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 2"></video>
@@ -137,6 +147,13 @@
     <video src="assets/about/9.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 9"></video>
     <video src="assets/about/10.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video destacado 10"></video>
   </div>
+  <div class="about-copy">
+    <p>Esta es una de mis publicaciones de Instagram, creada a partir de experiencias, lugares y momentos que conectan con lo que soy. Una marca personal auténtica no solo muestra lo que haces: también transmite tus gustos, tu esencia y tu manera de ver el mundo.</p>
+    <a href="https://www.instagram.com/p/Dehb-uykYuS/" class="btn btn--ghost about-instagram-btn" target="_blank" rel="noopener noreferrer">
+      <svg class="instagram-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+      <span>Ver publicación completa</span>
+    </a>
+  </div>
 </section>
 
 <!-- ============ SERVICIOS ============ -->
@@ -146,78 +163,106 @@
     <h2 class="section-title reveal">Todo lo que tu marca necesita para destacar</h2>
 
     <div class="services-grid">
-      <article class="service-card reveal">
+      <article class="service-card service-card--interactive reveal" id="videoServiceCard" role="button" tabindex="0" aria-expanded="false" aria-controls="videoShowcase">
         <span class="service-index">01</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M9 21H15M12 17V21" stroke="currentColor" stroke-width="1.4"/><path d="M8 12L11 9L13 11L16 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Miniaturas YouTube</h3>
-        <p>Thumbnails de alto impacto pensadas para maximizar el CTR sin sacrificar identidad.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">02</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M20 15L15 10L6 19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Portadas Musicales</h3>
-        <p>Cover art con narrativa visual propia, lista para plataformas de streaming.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">03</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><path d="M4 17L12 3L20 17" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 17H16" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 21H14.5" stroke="currentColor" stroke-width="1.4"/></svg>
-        <h3>Branding</h3>
-        <p>Manuales de marca completos: logotipo, paleta, tipografía y aplicaciones.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">04</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 9H21" stroke="currentColor" stroke-width="1.4"/><path d="M8 3V9" stroke="currentColor" stroke-width="1.4"/></svg>
-        <h3>Flyers</h3>
-        <p>Piezas para eventos y streams con jerarquía clara y energía urbana.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">05</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><path d="M4 6L10 3V18L4 21V6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 4L15 6.5V19.5L10 18" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 6.5L20 4V17L15 19.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h3>Motion Graphics</h3>
-        <p>Animaciones y edición audiovisual para intros, transiciones y clips.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">06</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 9H21" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="7" r="0.6" fill="currentColor"/></svg>
-        <h3>Press Kits</h3>
-        <p>Documentos de presentación profesional para artistas y agencias.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">07</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3L20 7V12C20 16.5 16.5 20 12 21C7.5 20 4 16.5 4 12V7L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h3>Manuales de Marca</h3>
-        <p>Guías visuales para mantener consistencia en cada plataforma.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">08</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="13" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
-        <h3>Redes Sociales</h3>
-        <p>Contenido gráfico coherente para feed, historias y campañas.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">09</span>
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><path d="M11 4H4V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 20H20V13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 4L4 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <h3>Publicidad</h3>
-        <p>Piezas publicitarias con foco en conversión y consistencia de marca.</p>
-      </article>
-
-      <article class="service-card reveal">
-        <span class="service-index">10</span>
         <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M16 10L22 7V17L16 14" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h3>Diseño para Streamers</h3>
-        <p>Overlays, escenas y gráficas para transmisiones en vivo.</p>
+        <h3>Edición de Videos y Miniaturas</h3>
+        <p>La historia empieza antes de darle play: edición que mantiene la atención y miniaturas diseñadas para conseguir el primer clic.</p>
+        <span class="service-open-label">Ver proyectos <span aria-hidden="true">↘</span></span>
       </article>
+
+      <article class="service-card service-card--interactive reveal" id="brandServiceCard" role="button" tabindex="0" aria-expanded="false" aria-controls="brandShowcase">
+        <span class="service-index">02</span>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><path d="M4 17L12 3L20 17" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 17H16" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 21H14.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Branding, Press Kits, Brochures y Manuales</h3>
+        <p>Identidades y documentos que convierten una idea en una marca clara, memorable y lista para presentarse.</p>
+        <span class="service-open-label">Ver proyectos <span aria-hidden="true">↘</span></span>
+      </article>
+
+      <article class="service-card service-card--interactive reveal" id="designServiceCard" role="button" tabindex="0" aria-expanded="false" aria-controls="designShowcase">
+        <span class="service-index">03</span>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M20 15L15 10L6 19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Portadas Musicales, Diseños y Flyers</h3>
+        <p>Piezas visuales con personalidad para lanzamientos musicales, eventos y contenido promocional.</p>
+        <span class="service-open-label">Ver proyectos <span aria-hidden="true">↘</span></span>
+      </article>
+
+    </div>
+
+    <div class="video-showcase" id="videoShowcase" hidden>
+      <div class="video-showcase-heading">
+        <div>
+          <p class="section-eyebrow">// EDICIÓN DE VIDEOS + MINIATURAS</p>
+          <h3>La historia empieza antes de darle play</h3>
+          <p class="video-showcase-intro">Cada proyecto reúne dos partes del mismo trabajo: la edición que mantiene la atención y la miniatura que consigue el primer clic. Todos los videos y todas las miniaturas que ves aquí fueron trabajados por mí.</p>
+        </div>
+        <button class="video-showcase-close" id="videoShowcaseClose" type="button" aria-label="Cerrar proyectos">Cerrar ×</button>
+      </div>
+      <div class="video-projects-grid">
+        <a class="video-project" href="https://youtu.be/aYXkjrQC-d8" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/aYXkjrQC-d8/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 1" loading="lazy"><span>Edición de video 01</span></a>
+        <a class="video-project" href="https://youtu.be/S3wsr9z_HiQ" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/S3wsr9z_HiQ/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 2" loading="lazy"><span>Edición de video 02</span></a>
+        <a class="video-project" href="https://youtu.be/0wTnPC1RSEs" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/0wTnPC1RSEs/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 3" loading="lazy"><span>Edición de video 03</span></a>
+        <a class="video-project" href="https://youtu.be/vgN74ORo3Ps" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/vgN74ORo3Ps/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 4" loading="lazy"><span>Edición de video 04</span></a>
+        <a class="video-project" href="https://youtu.be/3OJkbQ-pacA" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/3OJkbQ-pacA/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 5" loading="lazy"><span>Edición de video 05</span></a>
+        <a class="video-project" href="https://youtu.be/TiEXLQP_S88" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TiEXLQP_S88/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 6" loading="lazy"><span>Edición de video 06</span></a>
+        <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TbbJYoKwgJw/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 7" loading="lazy"><span>Edición de video 07</span></a>
+        <a class="video-project" href="https://youtu.be/SILVVgi_54k" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/SILVVgi_54k/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 8" loading="lazy"><span>Edición de video 08</span></a>
+        <a class="video-project" href="https://youtu.be/oWXFEZwl7w4" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/oWXFEZwl7w4/hqdefault.jpg" alt="Vista previa del proyecto audiovisual 9" loading="lazy"><span>Edición de video 09</span></a>
+        <a class="video-project video-project--music" href="https://www.youtube.com/watch?v=OhKCJNfljZg" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/OhKCJNfljZg/hqdefault.jpg" alt="Vista previa de video musical" loading="lazy"><span>Video musical</span></a>
+        <a class="video-project video-project--music" href="https://www.youtube.com/watch?v=0SlmjmnRM-U" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/0SlmjmnRM-U/hqdefault.jpg" alt="Vista previa de video musical" loading="lazy"><span>Video musical</span></a>
+      </div>
+    </div>
+
+    <div class="video-showcase brand-showcase" id="brandShowcase" hidden>
+      <div class="video-showcase-heading">
+        <div>
+          <p class="section-eyebrow">// BRANDING + DOCUMENTOS DE MARCA</p>
+          <h3>Ideas que se convierten en identidad</h3>
+          <p class="video-showcase-intro">Una selección de identidades visuales, propuestas, brochures, press kits y manuales creados para darle forma, personalidad y coherencia a cada proyecto.</p>
+        </div>
+        <button class="video-showcase-close" id="brandShowcaseClose" type="button" aria-label="Cerrar proyectos de branding">Cerrar ×</button>
+      </div>
+      <div class="brand-projects-grid">
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-01.png" data-title="Pesque x Maxsport"><img src="assets/brand-showcase/project-01.png" alt="Presentación Pesque y Maxsport" loading="lazy"><span><strong>Pesque x Maxsport</strong><small>Brochure deportivo</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-02.png" data-title="Personalidad de una marca"><img src="assets/brand-showcase/project-02.png" alt="Guía de personalidad y arquetipos de marca" loading="lazy"><span><strong>Personalidad de una marca</strong><small>Branding y estrategia</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-03.png" data-title="Lil Jay"><img src="assets/brand-showcase/project-03.png" alt="Proyecto visual Lil Jay" loading="lazy"><span><strong>Lil Jay</strong><small>Dirección visual</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-04.png" data-title="Isotipo tropical"><img src="assets/brand-showcase/project-04.png" alt="Diseño de isotipo tropical" loading="lazy"><span><strong>Isotipo tropical</strong><small>Identidad visual</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-05.png" data-title="Manual de identidad visual"><img src="assets/brand-showcase/project-05.png" alt="Manual de identidad visual" loading="lazy"><span><strong>Manual de identidad visual</strong><small>Manual de marca</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-06.png" data-title="Mr. Bondiolo"><img src="assets/brand-showcase/project-06.png" alt="Manual de marca Mr. Bondiolo" loading="lazy"><span><strong>Mr. Bondiolo</strong><small>Manual estratégico</small></span></button>
+      </div>
+    </div>
+    <div class="video-showcase brand-showcase" id="designShowcase" hidden>
+      <div class="video-showcase-heading">
+        <div>
+          <p class="section-eyebrow">// PORTADAS MUSICALES + DISEÑOS + FLYERS</p>
+          <h3>Haz que tu historia se vea</h3>
+          <p class="video-showcase-intro">Diseños que traducen la energía de cada artista, lanzamiento y evento en una pieza visual que conecta.</p>
+        </div>
+        <button class="video-showcase-close" id="designShowcaseClose" type="button" aria-label="Cerrar diseños">Cerrar ×</button>
+      </div>
+      <div class="brand-projects-grid">
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-08.png" data-title="Fanart para Crudo Means Raw"><img src="assets/brand-showcase/project-08.png" alt="Fanart para Crudo Means Raw" loading="lazy"><span><strong>Fanart para Crudo Means Raw</strong><small>Fanart</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-09.png" data-title="Juan Duque - Profe Meets"><img src="assets/brand-showcase/project-09.png" alt="Pieza promocional Juan Duque y Profe Meets" loading="lazy"><span><strong>Juan Duque - Profe Meets</strong><small>Stream flyer</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/project-10.png" data-title="Un parche de antes"><img src="assets/brand-showcase/project-10.png" alt="Pieza promocional Un parche de antes" loading="lazy"><span><strong>Un parche de antes</strong><small>Flyer promocional</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-4.jpg" data-title="Si te ve"><img src="assets/brand-showcase/design-4.jpg" alt="Portada musical Si te ve" loading="lazy"><span><strong>Si te ve</strong><small>Portada musical</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-1.jpg" data-title="Smoke Party 3.0"><img src="assets/brand-showcase/design-1.jpg" alt="Flyer Smoke Party 3.0" loading="lazy"><span><strong>Smoke Party 3.0</strong><small>Flyer para chiva rumbera</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-2.jpg" data-title="Chiva Rumbera"><img src="assets/brand-showcase/design-2.jpg" alt="Flyer Chiva Rumbera" loading="lazy"><span><strong>Chiva Rumbera</strong><small>Flyer para chiva rumbera</small></span></button>
+        <button class="brand-project" type="button" data-image="assets/brand-showcase/design-3.jpg" data-title="Black and White"><img src="assets/brand-showcase/design-3.jpg" alt="Flyer Black and White" loading="lazy"><span><strong>Black and White</strong><small>Flyer para chiva rumbera</small></span></button>
+        <button class="brand-project brand-project--pair" type="button" data-image="assets/brand-showcase/og-chava-cover.jpg" data-image-secondary="assets/brand-showcase/og-chava-thumbnail.png" data-title="OG Chava — Diseño de portada y miniatura"><div class="brand-project-pair"><img src="assets/brand-showcase/og-chava-cover.jpg" alt="Portada musical de OG Chava" loading="lazy"><img src="assets/brand-showcase/og-chava-thumbnail.png" alt="Miniatura de OG Chava" loading="lazy"></div><span><strong>OG Chava</strong><small>Diseño de portada y miniatura</small></span></button>
+      </div>
     </div>
   </div>
 </section>
+
+<div class="brand-preview" id="brandPreview" aria-hidden="true">
+  <button class="brand-preview-close" id="brandPreviewClose" type="button" aria-label="Cerrar vista ampliada">×</button>
+  <div class="brand-preview-panel" role="dialog" aria-modal="true" aria-label="Vista ampliada del proyecto">
+    <div class="brand-preview-images"><img id="brandPreviewImg" src="" alt=""><img id="brandPreviewSecondary" alt="Miniatura de OG Chava" hidden></div>
+    <iframe id="brandPreviewPdf" title="Documento completo" hidden></iframe>
+    <p id="brandPreviewTitle"></p>
+    <a id="brandPreviewPdfLink" class="pdf-view-link" target="_blank" rel="noopener noreferrer" hidden>Abrir PDF completo en otra pestaña ↗</a>
+  </div>
+</div>
 
 <!-- ============ GALERIA ============ -->
 <section class="gallery" id="galeria">
@@ -225,11 +270,16 @@
     <p class="section-eyebrow reveal">// PORTAFOLIO</p>
     <h2 class="section-title reveal">Trabajo seleccionado</h2>
 
-    <div class="gallery-filters reveal" id="galleryFilters">
-      <button class="filter-btn is-active" data-filter="all">Todo</button>
+    <p class="featured-intro reveal">Estos son algunos de los mejores trabajos que he realizado: una selección de proyectos en los que la edición, el diseño y la creatividad se encuentran.</p>
+    <div class="brand-projects-grid featured-projects" id="featuredProjects">
+      <a class="video-project" href="https://youtu.be/TiEXLQP_S88" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TiEXLQP_S88/hqdefault.jpg" alt="Miniatura Minca Santa Marta día 2" loading="lazy"><span>Minca Santa Marta — Día 2</span></a>
+      <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/TbbJYoKwgJw/hqdefault.jpg" alt="Miniatura House Tour Mansión West Santos" loading="lazy"><span>House Tour — Mansión West Santos</span></a>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-03.png" data-title="Lil Jay"><img src="assets/brand-showcase/project-03.png" alt="Dirección visual Lil Jay" loading="lazy"><span><strong>Lil Jay</strong><small>Dirección visual</small></span></button>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-05.png" data-title="Manual de identidad visual"><img src="assets/brand-showcase/project-05.png" alt="Manual de identidad visual" loading="lazy"><span><strong>Manual de identidad visual</strong><small>Manual de marca</small></span></button>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-09.png" data-title="Juan Duque - Profe Meets"><img src="assets/brand-showcase/project-09.png" alt="Juan Duque y Profe Meets" loading="lazy"><span><strong>Juan Duque - Profe Meets</strong><small>Stream flyer</small></span></button>
+      <button class="brand-project featured-og" type="button" data-image="assets/brand-showcase/og-chava-cover.jpg" data-image-secondary="assets/brand-showcase/og-chava-thumbnail.png" data-title="OG Chava — Diseño de portada y miniatura"><div class="brand-project-pair"><img src="assets/brand-showcase/og-chava-cover.jpg" alt="Portada musical de OG Chava" loading="lazy"><img src="assets/brand-showcase/og-chava-thumbnail.png" alt="Miniatura de OG Chava" loading="lazy"></div><span><strong>OG Chava</strong><small>Diseño de portada y miniatura</small></span></button>
+      <button class="brand-project" type="button" data-image="assets/brand-showcase/project-01.png" data-title="Pesque x Maxsport"><img src="assets/brand-showcase/project-01.png" alt="Presentación Pesque y Maxsport" loading="lazy"><span><strong>Pesque x Maxsport</strong><small>Brochure deportivo</small></span></button>
     </div>
-
-    <div class="masonry" id="masonryGrid"><!-- generado por script.js --></div>
   </div>
 </section>
 
@@ -260,7 +310,7 @@
   <p class="clients-label reveal">MARCAS Y ARTISTAS QUE HAN CONFIADO EN ESTE TRABAJO</p>
   <div class="clients-track">
     <div class="clients-track-inner" id="clientsTrack">
-      <span>EL DAGO</span><span>LIL JAY</span><span>WEST SANTOS FC</span><span>KINGS LEAGUE AMÉRICAS</span><span>AMIGOS FC</span><span>SISADO</span><span>ZINDAWE MUSIC</span>
+      <span>ANGIE SUZ</span><span>DIGIANNIA</span><span>EL DAGO</span><span>PESQUE</span><span>LIL JAY</span>
     </div>
   </div>
 </section>
@@ -272,20 +322,19 @@
     <h2 class="section-title reveal">Lo que dicen los clientes</h2>
 
     <div class="testimonials-grid">
-      <blockquote class="testimonial-card reveal">
-        <p>"Cada miniatura que nos entrega sube el nivel del canal. Entiende el género urbano como nadie."</p>
-        <footer><strong>Cliente de música urbana</strong><span>Medellín, CO</span></footer>
-      </blockquote>
-      <blockquote class="testimonial-card reveal">
-        <p>"El branding quedó sólido y fácil de aplicar en cualquier plataforma. Trabajo impecable."</p>
-        <footer><strong>Proyecto de branding musical</strong><span>Medellín, CO</span></footer>
-      </blockquote>
-      <blockquote class="testimonial-card reveal">
-        <p>"Las artes para nuestros streams y partidos elevaron completamente la producción del canal."</p>
-        <footer><strong>Canal de contenido gaming</strong><span>Colombia</span></footer>
-      </blockquote>
+      <figure class="testimonial-card testimonial-media reveal">
+        <img src="assets/testimonials/pesque.jpg" alt="Mensaje de Pesque sobre el brochure deportivo" loading="lazy">
+        <figcaption><strong>Pesque</strong><span>Brochure deportivo</span></figcaption>
+      </figure>
+      <figure class="testimonial-card testimonial-media reveal">
+        <img src="assets/testimonials/el-enji.jpg" alt="Mensaje de El Enji sobre la edición de video" loading="lazy">
+        <figcaption><strong>El Enji</strong><span>Edición de video</span></figcaption>
+      </figure>
+      <figure class="testimonial-card testimonial-media reveal">
+        <video src="assets/testimonials/testimonio.mp4" controls playsinline preload="metadata" aria-label="Testimonio en video con audio"></video>
+        <figcaption><strong>Testimonio en video</strong><span>Reproduce para escuchar</span></figcaption>
+      </figure>
     </div>
-    <p class="testimonials-note">* Espacio de ejemplo — reemplaza estos testimonios por citas reales de tus clientes.</p>
   </div>
 </section>
 
@@ -333,10 +382,11 @@
   <div class="container cta-inner">
     <p class="section-eyebrow reveal">// CONTACTO</p>
     <h2 class="cta-title reveal">¿Listo para <span>elevar</span><br>tu marca?</h2>
-    <a href="mailto:hola@samuelrestrepo.com" class="btn btn--big reveal">
+    <a href="https://ig.me/m/_sr.11__" id="startProjectInstagram" target="_blank" rel="noopener noreferrer" class="btn btn--big reveal">
       <span>Iniciar Proyecto</span>
       <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5"/></svg>
     </a>
+    <p class="sr-only" id="projectContactNote" aria-live="polite"></p>
   </div>
 </section>
 
@@ -348,9 +398,8 @@
     <span class="nav-logo">SR<span>_</span></span>
     <p>© <span id="year"></span> Samuel Restrepo — Diseño Gráfico &amp; Dirección Creativa. Medellín, Colombia.</p>
     <div class="footer-socials">
-      <a href="#" aria-label="Instagram">IG</a>
-      <a href="#" aria-label="YouTube">YT</a>
-      <a href="#" aria-label="WhatsApp">WA</a>
+      <a href="https://www.instagram.com/_sr.11__/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">IG</a>
+      <a href="https://wa.me/573054045453?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1s%20Samuel%3F%20Quiero%20trabajar%20contigo." aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">WA</a>
     </div>
   </div>
 </footer>
