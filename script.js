@@ -284,8 +284,7 @@ const IMG_BASE = 'assets/portfolio/';
 /* ============================================================
    REVEAL ON SCROLL
    ============================================================ */
-function showServiceOnMobile(card, showcase){
-  if(!window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches)return true;
+function showServiceExclusive(card, showcase){
   const wasOpen=!showcase.hidden;
   document.querySelectorAll('.service-card--interactive[aria-controls]').forEach(other=>{
     const panel=document.getElementById(other.getAttribute('aria-controls'));
@@ -300,7 +299,7 @@ function showServiceOnMobile(card, showcase){
   if(!card || !showcase || !close) return;
 
   function openShowcase(){
-    if(!showServiceOnMobile(card,showcase))return;
+    if(!showServiceExclusive(card,showcase))return;
     showcase.hidden = false;
     card.setAttribute('aria-expanded','true');
     requestAnimationFrame(()=> showcase.scrollIntoView({ behavior:'smooth', block:'nearest' }));
@@ -342,7 +341,7 @@ function showServiceOnMobile(card, showcase){
   const closeShowcaseBtn = document.getElementById(closeId);
   if(!card || !showcase || !closeShowcaseBtn) return;
   function openShowcase(){
-    if(!showServiceOnMobile(card,showcase))return;
+    if(!showServiceExclusive(card,showcase))return;
     showcase.hidden = false;
     card.setAttribute('aria-expanded','true');
     requestAnimationFrame(()=> showcase.scrollIntoView({ behavior:'smooth', block:'nearest' }));
