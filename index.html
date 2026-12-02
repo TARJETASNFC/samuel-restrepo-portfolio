@@ -8,9 +8,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261201-led">
+<link rel="stylesheet" href="style.css?v=20261202-helvetica">
 <link rel="preload" as="image" href="assets/studio-intro.webp?v=20261201" fetchpriority="high">
 <link rel="preload" as="image" href="assets/previews/studio-frame.webp" media="(min-width:1100px) and (min-aspect-ratio:4/3)" fetchpriority="high">
 </head>
@@ -165,7 +165,10 @@
     <p class="section-eyebrow reveal">// SERVICIOS</p>
     <h2 class="section-title reveal">Todo lo que tu marca necesita para destacar</h2>
 
-    <div class="services-grid">
+    <div class="service-console" id="serviceConsole">
+      <div class="service-console-list">
+        <div class="console-menu-heading"><span>Selecciona una categoría</span><span class="console-count">03</span></div>
+        <div class="services-grid">
       <article class="service-card service-card--interactive reveal" id="videoServiceCard" role="button" tabindex="0" aria-expanded="false" aria-controls="videoShowcase">
         <span class="service-index">01</span>
         <svg class="service-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M16 10L22 7V17L16 14" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
@@ -190,6 +193,20 @@
         <span class="service-open-label">Ver proyectos <span aria-hidden="true">↘</span></span>
       </article>
 
+        </div>
+      </div>
+      <aside class="service-console-preview" id="serviceConsolePreview" hidden>
+        <div class="console-display-top"><span id="serviceConsoleIndex">01 / 03</span><span id="serviceConsoleCount">11 proyectos</span></div>
+        <div class="service-console-media" id="serviceConsoleMedia" aria-label="Vista previa de proyectos">
+          <img id="serviceConsoleImageA" src="assets/previews/hero-01.webp" alt="Miniatura destacada de video" loading="lazy" decoding="async">
+          <img id="serviceConsoleImageB" src="assets/previews/hero-03.webp" alt="Otra miniatura destacada" loading="lazy" decoding="async">
+        </div>
+        <div class="service-console-copy">
+          <h3 id="serviceConsoleTitle">Edición de Videos y Miniaturas</h3>
+          <p id="serviceConsoleDescription"></p>
+          <button type="button" class="console-action" id="serviceConsoleOpen" aria-controls="videoShowcase" aria-expanded="false">Explorar proyectos <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </aside>
     </div>
 
     <div class="video-showcase" id="videoShowcase" hidden>
@@ -275,14 +292,27 @@
     <h2 class="section-title reveal">Trabajo seleccionado</h2>
 
     <p class="featured-intro reveal">Estos son algunos de los mejores trabajos que he realizado: una selección de proyectos en los que la edición, el diseño y la creatividad se encuentran.</p>
-    <div class="brand-projects-grid featured-projects" id="featuredProjects">
-      <a class="video-project" href="https://youtu.be/TiEXLQP_S88" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TiEXLQP_S88.jpg" decoding="async" alt="Miniatura Minca Santa Marta día 2" loading="lazy"><span>Minca Santa Marta — Día 2</span></a>
-      <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TbbJYoKwgJw.jpg" decoding="async" alt="Miniatura House Tour Mansión West Santos" loading="lazy"><span>House Tour — Mansión West Santos</span></a>
+    <div class="featured-console" id="featuredConsole">
+      <div class="featured-stage" id="featuredStage" hidden>
+        <div class="console-display-top"><span id="featuredStageIndex">01 / 07</span><span id="featuredStageType">Edición y miniatura</span><div class="console-stepper"><button type="button" id="featuredPrev" aria-label="Proyecto anterior"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="featuredNext" aria-label="Siguiente proyecto"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="featured-stage-media" id="featuredStageMedia">
+          <img id="featuredStageImageA" src="assets/previews/yt-TiEXLQP_S88-featured.svg" alt="Miniatura Minca Santa Marta día 2" loading="lazy" decoding="async">
+          <img id="featuredStageImageB" src="assets/previews/og-chava-thumbnail.webp" alt="Miniatura de OG Chava" loading="lazy" decoding="async" hidden>
+        </div>
+        <div class="featured-stage-footer"><h3 id="featuredStageTitle">Minca Santa Marta — Día 2</h3><button type="button" class="console-action" id="featuredStageOpen">Abrir proyecto <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="featured-console-list">
+        <div class="console-menu-heading"><span>Selecciona un proyecto</span><span class="console-count">07</span></div>
+        <div class="brand-projects-grid featured-projects" id="featuredProjects">
+      <a class="video-project" href="https://youtu.be/TiEXLQP_S88" data-featured-preview="assets/previews/yt-TiEXLQP_S88-featured.svg" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TiEXLQP_S88.jpg" decoding="async" alt="Miniatura Minca Santa Marta día 2" loading="lazy"><span>Minca Santa Marta — Día 2</span></a>
+      <a class="video-project" href="https://youtu.be/TbbJYoKwgJw" data-featured-preview="assets/previews/yt-TbbJYoKwgJw-featured.svg" target="_blank" rel="noopener noreferrer"><img src="assets/previews/yt-TbbJYoKwgJw.jpg" decoding="async" alt="Miniatura House Tour Mansión West Santos" loading="lazy"><span>House Tour — Mansión West Santos</span></a>
       <button class="brand-project" type="button" data-image="assets/brand-showcase/project-03.png" data-title="Lil Jay"><img src="assets/previews/project-03.webp" decoding="async" alt="Dirección visual Lil Jay" loading="lazy"><span><strong>Lil Jay</strong><small>Dirección visual</small></span></button>
       <button class="brand-project" type="button" data-image="assets/brand-showcase/project-05.png" data-title="Manual de identidad visual"><img src="assets/previews/project-05.webp" decoding="async" alt="Manual de identidad visual" loading="lazy"><span><strong>Manual de identidad visual</strong><small>Manual de marca</small></span></button>
       <button class="brand-project" type="button" data-image="assets/brand-showcase/project-09.png" data-title="Juan Duque - Profe Meets"><img src="assets/previews/project-09.webp" decoding="async" alt="Juan Duque y Profe Meets" loading="lazy"><span><strong>Juan Duque - Profe Meets</strong><small>Stream flyer</small></span></button>
       <button class="brand-project featured-og" type="button" data-image="assets/brand-showcase/og-chava-cover.jpg" data-image-secondary="assets/brand-showcase/og-chava-thumbnail.png" data-title="OG Chava — Diseño de portada y miniatura"><div class="brand-project-pair"><img src="assets/previews/og-chava-cover.webp" decoding="async" alt="Portada musical de OG Chava" loading="lazy"><img src="assets/previews/og-chava-thumbnail.webp" decoding="async" alt="Miniatura de OG Chava" loading="lazy"></div><span><strong>OG Chava</strong><small>Diseño de portada y miniatura</small></span></button>
       <button class="brand-project" type="button" data-image="assets/brand-showcase/project-01.png" data-title="Pesque x Maxsport"><img src="assets/previews/project-01.webp" decoding="async" alt="Presentación Pesque y Maxsport" loading="lazy"><span><strong>Pesque x Maxsport</strong><small>Brochure deportivo</small></span></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -412,6 +442,6 @@
   <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L3 8M8 3L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<script src="script.js?v=20261201-sound"></script>
+<script src="script.js?v=20261202-motion"></script>
 </body>
 </html>
